@@ -72,6 +72,8 @@ function countMatches(text, pattern) {
   assert(css.includes('button:focus-visible'), '버튼 focus-visible 스타일이 필요합니다.');
   assert(css.includes('[tabindex]:not([tabindex="-1"]):focus-visible'), '일반 인터랙티브 요소 focus-visible 스타일이 필요합니다.');
   assert(html.includes('backup-contact'), '백업 연락 수단 노출이 필요합니다.');
+  assert(!html.includes('your-email@example.com'), '백업 이메일 placeholder를 실제 값으로 교체해야 합니다.');
+  assert(!html.includes('https://pf.kakao.com/'), '상담 링크 placeholder를 실제 채널 링크로 교체해야 합니다.');
 
   console.log('smoke: baseline structure checks passed');
 })();
