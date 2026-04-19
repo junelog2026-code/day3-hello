@@ -10,6 +10,11 @@ function countMatches(text, pattern) {
   return (text.match(pattern) || []).length;
 }
 
+function normalizeConsultationHref(value) {
+  const trimmed = value.trim();
+  return /^https?:\/\//i.test(trimmed) ? trimmed : `https://${trimmed}`;
+}
+
 (function run() {
   const html = load('index.html');
 
@@ -33,8 +38,10 @@ function countMatches(text, pattern) {
     .filter(Boolean);
 
   assert(hrefs.length >= 3, 'CTA 3개 이상이 필요합니다.');
-  const uniqueHrefs = [...new Set(hrefs.map((x) => x.href))];
+  const normalizedHrefs = hrefs.map((x) => normalizeConsultationHref(x.href));
+  const uniqueHrefs = [...new Set(normalizedHrefs)];
   assert(uniqueHrefs.length === 1, '모든 CTA는 동일 상담 링크를 사용해야 합니다.');
+  assert(uniqueHrefs[0] === 'https://test.co.kr', '모든 CTA href는 https://test.co.kr 이어야 합니다.');
 
   const locations = new Set(hrefs.map((x) => x.location));
   ['top', 'mid', 'final'].forEach((location) => {
@@ -72,6 +79,9 @@ function countMatches(text, pattern) {
   assert(css.includes('button:focus-visible'), '버튼 focus-visible 스타일이 필요합니다.');
   assert(css.includes('[tabindex]:not([tabindex="-1"]):focus-visible'), '일반 인터랙티브 요소 focus-visible 스타일이 필요합니다.');
   assert(html.includes('backup-contact'), '백업 연락 수단 노출이 필요합니다.');
+  const backupContactText = html.match(/<p class="backup-contact">([\s\S]*?)<\/p>/)?.[1] || '';
+  const backupEmail = backupContactText.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0];
+  assert(backupEmail === 'backup@example.com', '백업 이메일은 backup@example.com 이어야 합니다.');
   assert(!html.includes('your-email@example.com'), '백업 이메일 placeholder를 실제 값으로 교체해야 합니다.');
   assert(!html.includes('https://pf.kakao.com/'), '상담 링크 placeholder를 실제 채널 링크로 교체해야 합니다.');
 
