@@ -46,10 +46,12 @@ function countMatches(text, pattern) {
 
   const js = load('main.js');
   assert(js.includes('trackEvent('), '이벤트 추적 함수가 필요합니다.');
+  assert(js.includes('top_cta_click'), 'CTA 이벤트명(top_cta_click)이 필요합니다.');
   assert(js.includes('hero_cta_click'), 'CTA 이벤트명(hero_cta_click)이 필요합니다.');
   assert(js.includes('mid_cta_click'), 'CTA 이벤트명(mid_cta_click)이 필요합니다.');
   assert(js.includes('final_cta_click'), 'CTA 이벤트명(final_cta_click)이 필요합니다.');
-  assert(js.includes('faq_expand'), 'FAQ 이벤트명(faq_expand)이 필요합니다.');
+  assert(js.includes('button.dataset.event'), 'FAQ 이벤트명은 버튼 dataset.event를 우선 사용해야 합니다.');
+  assert(js.includes('faq_expand'), 'FAQ 이벤트명(faq_expand) 기본값이 필요합니다.');
 
   console.log('smoke: baseline structure checks passed');
 })();

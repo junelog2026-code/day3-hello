@@ -16,7 +16,7 @@ function eventNameByCtaLocation(location) {
     final: 'final_cta_click',
   };
 
-  return eventMap[location] || 'final_cta_click';
+  return eventMap[location] || 'cta_click';
 }
 
 document.querySelectorAll('[data-cta-location]').forEach((link) => {
@@ -33,16 +33,18 @@ document.querySelectorAll('[data-cta-location]').forEach((link) => {
 document.querySelectorAll('[data-faq-question]').forEach((button) => {
   button.addEventListener('click', () => {
     const expanded = button.getAttribute('aria-expanded') === 'true';
-    const answer = button.nextElementSibling;
+    const faqItem = button.closest('.faq-item');
+    const answer = faqItem?.querySelector('.faq-answer');
     const nextExpanded = !expanded;
+    const eventName = button.dataset.event || 'faq_expand';
 
     button.setAttribute('aria-expanded', String(nextExpanded));
 
     if (answer) {
-      answer.hidden = !answer.hidden;
+      answer.hidden = !nextExpanded;
     }
 
-    trackEvent('faq_expand', {
+    trackEvent(eventName, {
       question: button.textContent.trim(),
       expanded: nextExpanded,
     });
