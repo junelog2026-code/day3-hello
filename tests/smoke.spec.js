@@ -53,5 +53,10 @@ function countMatches(text, pattern) {
   assert(js.includes('button.dataset.event'), 'FAQ 이벤트명은 버튼 dataset.event를 우선 사용해야 합니다.');
   assert(js.includes('faq_expand'), 'FAQ 이벤트명(faq_expand) 기본값이 필요합니다.');
 
+  const css = load('styles.css');
+  assert(css.includes('@media (max-width: 768px)'), '모바일 미디어 쿼리가 필요합니다.');
+  assert(css.includes(':focus-visible'), '키보드 포커스 스타일이 필요합니다.');
+  assert(html.includes('backup-contact'), '백업 연락 수단 노출이 필요합니다.');
+
   console.log('smoke: baseline structure checks passed');
 })();
