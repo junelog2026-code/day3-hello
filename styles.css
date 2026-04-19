@@ -67,20 +67,14 @@ body {
   padding-top: 110px;
 }
 
-#hero .container,
-#problem-solution .container,
-#curriculum .container,
-#results .container,
-#faq .container,
-#final-cta .container {
+.panel-surface {
   background: linear-gradient(180deg, rgba(255, 255, 255, 0.02), rgba(255, 255, 255, 0));
   border: 1px solid rgba(148, 166, 224, 0.15);
   border-radius: 20px;
   padding: clamp(24px, 4vw, 40px);
 }
 
-#problem-solution .container,
-#faq .container {
+.panel-surface-muted {
   background-color: rgba(16, 23, 40, 0.84);
 }
 
@@ -109,7 +103,7 @@ li {
   margin: 0;
 }
 
-#hero p:first-child {
+.hero-eyebrow {
   display: inline-block;
   margin-bottom: 6px;
   color: #cdd8ff;
@@ -119,12 +113,7 @@ li {
   text-transform: uppercase;
 }
 
-#hero p:nth-of-type(2),
-#problem-solution p,
-#curriculum p,
-#results p,
-#faq p,
-#final-cta p {
+.section-description {
   max-width: 70ch;
 }
 
@@ -190,8 +179,13 @@ ul {
   background: rgba(255, 255, 255, 0.05);
 }
 
-.btn:focus-visible,
-.faq-question:focus-visible {
+a:focus-visible,
+button:focus-visible,
+[role="button"]:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:not([tabindex="-1"]):focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 3px;
 }
