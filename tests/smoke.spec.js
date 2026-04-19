@@ -23,16 +23,23 @@ function countMatches(text, pattern) {
   const ctaCount = countMatches(html, /data-cta-location=/g);
   assert(ctaCount >= 3, 'CTA는 최소 3개(상단/중간/하단) 필요합니다.');
 
-  const hrefs = [...html.matchAll(/data-cta-location="([^"]+)"[^>]*href="([^"]+)"/g)].map((m) => ({
-    location: m[1],
-    href: m[2],
-  }));
+  const hrefs = [...html.matchAll(/<a\b[^>]*>/g)]
+    .map((m) => m[0])
+    .map((tag) => {
+      const location = tag.match(/\bdata-cta-location="([^"]+)"/)?.[1];
+      const href = tag.match(/\bhref="([^"]+)"/)?.[1];
+      return location && href ? { location, href } : null;
+    })
+    .filter(Boolean);
 
   assert(hrefs.length >= 3, 'CTA 3개 이상이 필요합니다.');
   const uniqueHrefs = [...new Set(hrefs.map((x) => x.href))];
   assert(uniqueHrefs.length === 1, '모든 CTA는 동일 상담 링크를 사용해야 합니다.');
-  assert(hrefs.some((x) => x.location === 'mid'), '중간 CTA(data-cta-location="mid")가 필요합니다.');
-  assert(hrefs.some((x) => x.location === 'final'), '하단 CTA(data-cta-location="final")가 필요합니다.');
+
+  const locations = new Set(hrefs.map((x) => x.location));
+  ['top', 'mid', 'final'].forEach((location) => {
+    assert(locations.has(location), `CTA 위치 ${location}이(가) 필요합니다.`);
+  });
 
   console.log('smoke: baseline structure checks passed');
 })();
