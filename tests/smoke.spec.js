@@ -41,5 +41,15 @@ function countMatches(text, pattern) {
     assert(locations.has(location), `CTA 위치 ${location}이(가) 필요합니다.`);
   });
 
+  assert(html.includes('data-faq-question'), 'FAQ 질문 토글 버튼이 필요합니다.');
+  assert(html.includes('data-event="faq_expand"'), 'FAQ 이벤트 식별자가 필요합니다.');
+
+  const js = load('main.js');
+  assert(js.includes('trackEvent('), '이벤트 추적 함수가 필요합니다.');
+  assert(js.includes('hero_cta_click'), 'CTA 이벤트명(hero_cta_click)이 필요합니다.');
+  assert(js.includes('mid_cta_click'), 'CTA 이벤트명(mid_cta_click)이 필요합니다.');
+  assert(js.includes('final_cta_click'), 'CTA 이벤트명(final_cta_click)이 필요합니다.');
+  assert(js.includes('faq_expand'), 'FAQ 이벤트명(faq_expand)이 필요합니다.');
+
   console.log('smoke: baseline structure checks passed');
 })();
